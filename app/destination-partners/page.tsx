@@ -14,6 +14,7 @@ import {
   FaInstagram as Camera,
   FaYoutube as Youtube,
 } from "react-icons/fa";
+import DestinationCarousel from "./DestinationCarousel";
 import styles from "./DestinationPartners.module.css";
 
 export const metadata: Metadata = {
@@ -27,26 +28,31 @@ const destinations = [
     name: "Jordan",
     image: "/destination-partners/jordan.jpg",
     note: "Ancient wonders & desert journeys",
+    comingSoon: false,
   },
   {
-    name: "Italy",
-    image: "/destination-partners/italy.jpg",
-    note: "Culture, cuisine & timeless places",
+    name: "India",
+    image: "/destination-partners/india.jpg",
+    note: "Palaces, heritage & vibrant culture",
+    comingSoon: false,
   },
   {
     name: "Switzerland",
     image: "/destination-partners/switzerland.jpg",
     note: "Alpine escapes & scenic journeys",
+    comingSoon: true,
   },
   {
-    name: "Iceland",
-    image: "/destination-partners/iceland.jpg",
-    note: "Wild landscapes & natural wonders",
+    name: "Italy",
+    image: "/destination-partners/italy.jpg",
+    note: "Culture, cuisine & timeless places",
+    comingSoon: true,
   },
   {
     name: "France",
     image: "/destination-partners/france.jpg",
     note: "Art, heritage & refined experiences",
+    comingSoon: true,
   },
 ];
 
@@ -180,30 +186,52 @@ export default function DestinationPartnersPage() {
             connect the global travel trade with experiences worth discovering.
           </p>
         </div>
-        <div className={styles.destinationGrid}>
-          {destinations.map((destination, index) => (
-            <Link
-              href="/connect-with-us"
-              className={styles.destinationCard}
-              key={destination.name}
-              aria-label={`Enquire about ${destination.name}: ${destination.note}`}
-            >
-              <div
-                className={styles.destinationPhoto}
-                style={{ backgroundImage: `url("${destination.image}")` }}
-              />
-              <div className={styles.destinationOverlay} />
-              <div className={styles.destinationText}>
-                <span className={styles.destinationIndex}>0{index + 1}</span>
-                <h3>{destination.name}</h3>
-                <p>{destination.note}</p>
-                <span className={styles.destinationLink}>
-                  Explore Partner <ArrowRight size={15} />
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <DestinationCarousel showControls={destinations.length > 5}>
+          {destinations.map((destination, index) => {
+            const cardContent = (
+              <>
+                <div
+                  className={styles.destinationPhoto}
+                  style={{ backgroundImage: `url("${destination.image}")` }}
+                />
+                <div className={styles.destinationOverlay} />
+                <div className={styles.destinationText}>
+                  <span className={styles.destinationIndex}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3>{destination.name}</h3>
+                  <p>{destination.note}</p>
+                  {destination.comingSoon ? (
+                    <span className={styles.destinationComingSoon}>
+                      COMING SOON
+                    </span>
+                  ) : (
+                    <span className={styles.destinationLink}>
+                      Explore Partner <ArrowRight size={15} />
+                    </span>
+                  )}
+                </div>
+              </>
+            );
+            const cardClassName = destination.comingSoon
+              ? `${styles.destinationCard} ${styles.destinationCardComingSoon}`
+              : styles.destinationCard;
+
+            return (
+              <article
+                className={cardClassName}
+                key={destination.name}
+                aria-label={
+                  destination.comingSoon
+                    ? `${destination.name}, coming soon`
+                    : destination.name
+                }
+              >
+                {cardContent}
+              </article>
+            );
+          })}
+        </DestinationCarousel>
       </section>
 
       <section className={styles.partnerCta} id="become-a-partner">

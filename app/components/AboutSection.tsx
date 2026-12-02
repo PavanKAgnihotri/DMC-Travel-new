@@ -1,4 +1,4 @@
-import Image from "next/image";
+import AboutImageCarousel from "./AboutImageCarousel";
 
 export default function AboutSection() {
   return (
@@ -81,68 +81,7 @@ export default function AboutSection() {
           </a>
         </div>
 
-        {/* RIGHT IMAGE STACK */}
-        <div className="about-images">
-          <div className="about-image-card about-image-1">
-            <Image
-              src="/about/about-1.png"
-              alt="Authentic travel experience"
-              width={800}
-              height={1000}
-            />
-
-            <div className="image-overlay"></div>
-
-            <div className="image-caption">
-              <span>01</span>
-              <strong>
-                Authentic
-                <br />
-                Encounters
-              </strong>
-            </div>
-          </div>
-
-          <div className="about-image-card about-image-2">
-            <Image
-              src="/about/about-2.png"
-              alt="Meaningful destination"
-              width={800}
-              height={1000}
-            />
-
-            <div className="image-overlay"></div>
-
-            <div className="image-caption">
-              <span>02</span>
-              <strong>
-                Meaningful
-                <br />
-                Connections
-              </strong>
-            </div>
-          </div>
-
-          <div className="about-image-card about-image-3">
-            <Image
-              src="/about/about-2.png"
-              alt="Exceptional travel experience"
-              width={800}
-              height={1000}
-            />
-
-            <div className="image-overlay"></div>
-
-            <div className="image-caption">
-              <span>03</span>
-              <strong>
-                Exceptional
-                <br />
-                Experiences
-              </strong>
-            </div>
-          </div>
-        </div>
+        <AboutImageCarousel />
       </div>
     </section>
   );

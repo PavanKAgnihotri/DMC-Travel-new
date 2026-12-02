@@ -676,7 +676,7 @@ a {
 
   margin: 0 auto;
 
-  padding: 105px 0 95px;
+  padding: 90px 0 80px;
 
   display: grid;
 
@@ -941,19 +941,12 @@ a {
 ========================================= */
 
 .about-images {
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  gap: 14px;
-
-  height: 100%;
-
-  padding-top: 25px;
-
+  position: relative;
+  width: 100%;
+  height: 430px;
   min-width: 0;
+  overflow: hidden;
+  perspective: 1200px;
 }
 
 /* =========================================
@@ -961,36 +954,51 @@ a {
 ========================================= */
 
 .about-image-card {
-  position: relative;
-
-  flex: 1 1 0;
-
-  min-width: 0;
-
-  height: 390px;
-
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(90%, 250px);
+  aspect-ratio: 2 / 3;
   overflow: hidden;
-
   background: #c9c2b4;
-
   border-radius: 4px;
+  pointer-events: none;
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.8s ease,
+    opacity 0.8s ease,
+    box-shadow 0.8s ease;
 }
 
-/* IMAGE */
+.about-image-card[data-position="front"] {
+  z-index: 3;
+  opacity: 1;
+  filter: none;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.24);
+}
+
+.about-image-card[data-position="left"] {
+  z-index: 1;
+  opacity: 0.55;
+  filter: blur(4px);
+  transform: translate(-130%, -50%) scale(0.78) rotate(-8deg);
+}
+
+.about-image-card[data-position="right"] {
+  z-index: 1;
+  opacity: 0.55;
+  filter: blur(4px);
+  transform: translate(30%, -50%) scale(0.78) rotate(8deg);
+}
 
 .about-image-card img {
-  display: block;
-
-  width: 100%;
-
-  height: 100%;
-
-  object-fit: cover;
-
+  object-fit: contain;
   transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.about-image-card:hover img {
+.about-image-card[data-position="front"]:hover img {
   transform: scale(1.06);
 }
 
@@ -1034,6 +1042,12 @@ a {
   color: #ffffff;
 
   z-index: 2;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.about-image-card[data-position="front"] .image-caption {
+  opacity: 1;
 }
 
 /* NUMBER */
@@ -1077,28 +1091,6 @@ a {
 }
 
 /* =========================================
-   STAGGERED HEIGHTS
-========================================= */
-
-.about-image-1 {
-  height: 365px;
-
-  transform: translateY(18px);
-}
-
-.about-image-2 {
-  height: 405px;
-
-  transform: translateY(-8px);
-}
-
-.about-image-3 {
-  height: 365px;
-
-  transform: translateY(18px);
-}
-
-/* =========================================
    TABLET
 ========================================= */
 
@@ -1124,17 +1116,12 @@ a {
     font-size: 11px;
   }
 
+  .about-images {
+    height: 380px;
+  }
+
   .about-image-card {
-    height: 330px;
-  }
-
-  .about-image-1,
-  .about-image-3 {
-    height: 300px;
-  }
-
-  .about-image-2 {
-    height: 345px;
+    width: min(76%, 210px);
   }
 }
 
@@ -1152,7 +1139,7 @@ a {
 
     min-height: auto;
 
-    padding: 75px 0 70px;
+    padding: 60px 0 55px;
 
     display: flex;
 
@@ -1202,22 +1189,12 @@ a {
   }
 
   .about-images {
-    height: auto;
-
+    height: 430px;
     padding-top: 0;
-
-    gap: 9px;
-
-    align-items: stretch;
   }
 
-  .about-image-card,
-  .about-image-1,
-  .about-image-2,
-  .about-image-3 {
-    height: 330px;
-
-    transform: none;
+  .about-image-card {
+    width: min(90%, 250px);
   }
 
   .image-caption strong {
@@ -1235,18 +1212,7 @@ a {
   }
 
   .about-images {
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 12px;
-  }
-
-  .about-image-card,
-  .about-image-1,
-  .about-image-2,
-  .about-image-3 {
-    height: 360px;
+    height: 430px;
   }
 }
 
@@ -2201,232 +2167,114 @@ a {
   line-height: 1.65;
 }
 
-/* ---------------------------------------------------------
-   RIGHT IMAGE GALLERY
-   --------------------------------------------------------- */
-
-/* =========================================================
-   DESTINATION PHILOSOPHY
-   IMAGE GALLERY
-   ========================================================= */
-
 .philosophy-gallery {
   position: relative;
-
-  display: flex;
-
   width: 100%;
   height: 570px;
-
   overflow: hidden;
-
-  margin-left: 0;
-
-  /* Important */
-  padding: 0;
+  background: #102321;
 }
 
-/* =========================================================
-   IMAGE PANEL
-   ========================================================= */
-
-.philosophy-image {
-  position: relative;
-
-  /*
-    IMPORTANT:
-    Make each panel slightly wider and overlap
-    the previous panel.
-  */
-  flex: 1 1 0;
-
-  min-width: 0;
-
-  height: 100%;
-
-  margin-left: -5.5%;
-
-  overflow: hidden;
-
-  background: #c9a044;
-
-  /*
-    Parallelogram shape
-  */
-  clip-path: polygon(14% 0%, 100% 0%, 86% 100%, 0% 100%);
-
-  transition:
-    flex 0.5s ease,
-    filter 0.5s ease;
-}
-
-/*
-  First panel should not overlap anything
-*/
-.philosophy-image:first-child {
-  margin-left: 0;
-}
-
-/* =========================================================
-   IMAGE
-   ========================================================= */
-
-.philosophy-image img {
+.philosophy-slide {
   position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: 16px 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.7s ease,
+    visibility 0s linear 0.7s;
+}
 
-  top: 0;
-  left: 0;
+.philosophy-slide-active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 0.7s ease,
+    visibility 0s linear;
+}
 
+.philosophy-slide-image {
+  position: relative;
   width: 100%;
   height: 100%;
-
-  object-fit: cover;
-
-  /*
-    Slightly enlarge so there is no visible
-    background around the image.
-  */
-  transform: scale(1.04);
-
-  transition: transform 0.6s ease;
+  min-height: 0;
+  overflow: hidden;
 }
 
-/* =========================================================
-   DARK GRADIENT
-   ========================================================= */
-
-.philosophy-image::after {
-  content: "";
-
-  position: absolute;
-
-  inset: 0;
-
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.88) 0%,
-    rgba(0, 0, 0, 0.58) 25%,
-    rgba(0, 0, 0, 0.18) 55%,
-    rgba(0, 0, 0, 0.03) 100%
-  );
-
-  pointer-events: none;
-
-  z-index: 2;
+.philosophy-slide-image-content {
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* =========================================================
-   GOLD DIAGONAL EDGE
-   ========================================================= */
-
-/*
-  Instead of border-left, create the gold diagonal
-  line using a very narrow pseudo element.
-*/
-
-.philosophy-image::before {
-  content: "";
-
-  position: absolute;
-
-  z-index: 4;
-
-  top: 0;
-  bottom: 0;
-
-  left: 0;
-
-  width: 2px;
-
-  background: #c9a044;
-
-  transform: rotate(3deg);
-
-  transform-origin: center;
-
-  pointer-events: none;
+.philosophy-slide-active:hover .philosophy-slide-image-content {
+  transform: scale(1.06);
 }
 
-/* =========================================================
-   LABEL
-   ========================================================= */
-
-.philosophy-image span {
-  position: absolute;
-
-  z-index: 5;
-
-  left: 50%;
-  bottom: 42px;
-
-  transform: translateX(-50%);
-
-  white-space: nowrap;
-
+.philosophy-slide span {
+  padding-top: 12px;
   color: #f5f0e7;
-
   font-family: Arial, sans-serif;
-
   font-size: 11px;
-
   font-weight: 500;
-
   letter-spacing: 3px;
-
   text-transform: uppercase;
-
   text-align: center;
 }
 
-/* =========================================================
-   HOVER
-   ========================================================= */
-
-.philosophy-image:hover {
-  flex: 1.05;
-
-  z-index: 10;
-}
-
-.philosophy-image:hover img {
-  transform: scale(1.09);
-}
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-
 @media (max-width: 1100px) {
   .philosophy-gallery {
-    height: 500px;
-  }
-
-  .philosophy-image {
-    margin-left: -5%;
+    height: 480px;
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
+  .philosophy-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    min-height: 0;
+  }
+
+  .philosophy-copy {
+    padding: 12px 3% 0;
+  }
+
   .philosophy-gallery {
-    height: 430px;
+    height: clamp(280px, 92vw, 430px);
   }
 
-  .philosophy-image {
-    margin-left: -7%;
-
-    clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+  .philosophy-slide {
+    padding: 12px;
   }
 
-  .philosophy-image span {
+  .philosophy-slide span {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .philosophy-header {
+    gap: 10px;
     font-size: 9px;
     letter-spacing: 2px;
-
-    bottom: 28px;
   }
 
-  .philosophy-image-4,
-  .philosophy-image-5 {
-    display: none;
+  .philosophy-line {
+    width: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .philosophy-slide,
+  .philosophy-slide-image-content {
+    transition: none;
   }
 }
 

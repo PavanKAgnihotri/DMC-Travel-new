@@ -1,36 +1,42 @@
 "use client";
 
-import React from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 
 const destinations = [
   {
     label: "Culture",
-    image:
-      "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=80",
+    image: "/Destination_philosophy/Culture.png",
   },
   {
     label: "Heritage",
-    image:
-      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
+    image: "/Destination_philosophy/Heritage.png",
   },
   {
     label: "Nature",
-    image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+    image: "/Destination_philosophy/Nature.png",
   },
   {
     label: "Gastronomy",
-    image:
-      "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80",
+    image: "/Destination_philosophy/Gastronomy.png",
   },
   {
     label: "Connections",
-    image:
-      "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=900&q=80",
+    image: "/Destination_philosophy/Connections.png",
   },
 ];
 
 export default function DestinationPhilosophy() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setActiveSlide((currentSlide) => (currentSlide + 1) % destinations.length);
+    }, 5000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
+
   return (
     <section className="destination-philosophy">
       {/* Section heading */}
@@ -74,22 +80,38 @@ export default function DestinationPhilosophy() {
           </p>
         </div>
 
-        {/* RIGHT — DESTINATION IMAGE STRIP */}
-        <div className="philosophy-gallery">
-          {destinations.map((destination, index) => (
-            <div
-              className={`philosophy-image philosophy-image-${index + 1}`}
-              key={destination.label}
-            >
-              <img
-                src={destination.image}
-                alt={destination.label}
-                loading={index === 0 ? "eager" : "lazy"}
-              />
+        <div
+          className="philosophy-gallery"
+          role="region"
+          aria-label="Destination philosophy slideshow"
+        >
+          {destinations.map((destination, index) => {
+            const isActive = index === activeSlide;
 
-              <span>{destination.label}</span>
-            </div>
-          ))}
+            return (
+              <div
+                className={
+                  isActive
+                    ? "philosophy-slide philosophy-slide-active"
+                    : "philosophy-slide"
+                }
+                key={destination.label}
+                aria-hidden={!isActive}
+              >
+                <div className="philosophy-slide-image">
+                  <Image
+                    src={destination.image}
+                    alt={destination.label}
+                    fill
+                    sizes="(max-width: 760px) 90vw, 60vw"
+                    loading={index === 0 ? "eager" : "lazy"}
+                    className="philosophy-slide-image-content"
+                  />
+                </div>
+                <span aria-hidden="true">{destination.label}</span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

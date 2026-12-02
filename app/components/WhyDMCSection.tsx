@@ -78,7 +78,7 @@ export default function WhyDMCSection() {
       <div className="why-dmc-inner">
         <div className="why-dmc-visual">
           <Image
-            src="/about/about-1.png"
+            src="/why_dmc_travel.png"
             alt="A traveler overlooking a destination"
             width={900}
             height={1200}
