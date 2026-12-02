@@ -11,6 +11,7 @@ export default function ServicesSection() {
       ),
       description:
         "Immersive itineraries that allow travel professionals to experience destinations firsthand and confidently inspire their clients.",
+      link: "#services",
       icon: (
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="32" cy="32" r="22" />
@@ -33,6 +34,7 @@ export default function ServicesSection() {
       ),
       description:
         "Curated small-group journeys designed with intention for travelers seeking authentic discovery, connection, and comfort.",
+      link: "#services",
       icon: (
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="32" cy="32" r="22" />
@@ -54,6 +56,7 @@ export default function ServicesSection() {
       ),
       description:
         "Tailor-made journeys for discerning travelers, private groups, families, special-interest communities, educational programs, and MICE.",
+      link: "#services",
       icon: (
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M32 10L50 20V44L32 54L14 44V20L32 10Z" />
@@ -71,11 +74,12 @@ export default function ServicesSection() {
         <>
           Destination
           <br />
-          Representation
+          Partners
         </>
       ),
       description:
         "Helping destinations and experience providers build visibility and meaningful relationships in key global markets.",
+      link: "/destination-partners",
       icon: (
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="32" cy="32" r="22" />
@@ -127,7 +131,7 @@ export default function ServicesSection() {
 
               <p>{service.description}</p>
 
-              <a href="#">
+              <a href={service.link}>
                 LEARN MORE
                 <span>→</span>
               </a>

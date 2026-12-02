@@ -85,7 +85,10 @@ export default function Home() {
           </p>
 
           <div className="hero-actions">
-            <a href="#services" className="hero-button hero-button-primary">
+            <a
+              href="/destination-partners"
+              className="hero-button hero-button-primary"
+            >
               Explore Our Partnerships
               <span>→</span>
             </a>
